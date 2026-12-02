@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="refresh" content="0; url=./prototype.html" />
+    <script>window.location.replace("./prototype.html");</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="裁判文书论证结构标记系统交互原型"
+    />
+    <title>论证标记台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-stage="create">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="论证标记台首页">
+        <span class="brand-mark">
+          <i data-lucide="scale"></i>
+        </span>
+        <span class="brand-copy">
+          <strong>论证标记台</strong>
+          <small>Argumentation Workspace</small>
+        </span>
+      </a>
+
+      <button class="project-switch" type="button" data-open-modal="labels">
+        <span class="project-symbol">
+          <i data-lucide="briefcase-business"></i>
+        </span>
+        <span>
+          <small>当前项目</small>
+          <strong>劳务合同纠纷研究</strong>
+        </span>
+        <span class="project-batch">批次 2026-A</span>
+        <i data-lucide="chevrons-up-down"></i>
+      </button>
+
+      <div class="topbar-spacer"></div>
+
+      <div class="sync-state">
+        <span class="status-dot"></span>
+        <span>已同步</span>
+      </div>
+      <button class="icon-button" type="button" aria-label="通知">
+        <i data-lucide="bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+      <button class="profile-button" type="button" aria-label="打开个人菜单">
+        <span class="avatar">陈</span>
+        <span class="profile-copy">
+          <strong>陈知行</strong>
+          <small>项目管理员</small>
+        </span>
+        <i data-lucide="chevron-down"></i>
+      </button>
+    </header>
+
+    <nav class="workflow-bar" aria-label="标注流程">
+      <div class="workflow-inner">
+        <button class="workflow-step is-active" type="button" data-stage-target="create">
+          <span class="step-index">01</span>
+          <span class="step-copy">
+            <strong>创建任务</strong>
+            <small>数据、标签与人员</small>
+          </span>
+          <span class="step-state">进行中</span>
+        </button>
+        <span class="workflow-line"></span>
+        <button class="workflow-step" type="button" data-stage-target="annotate">
+          <span class="step-index">02</span>
+          <span class="step-copy">
+            <strong>命题与关系标注</strong>
+            <small>独立标注工作台</small>
+          </span>
+          <span class="step-state">4 / 8</span>
+        </button>
+        <span class="workflow-line"></span>
+        <button class="workflow-step" type="button" data-stage-target="resolve">
+          <span class="step-index">03</span>
+          <span class="step-copy">
+            <strong>冲突裁定</strong>
+            <small>多版本人工比对</small>
+          </span>
+          <span class="step-state">3 条待定</span>
+        </button>
+        <span class="workflow-line"></span>
+        <button class="workflow-step" type="button" data-stage-target="export">
+          <span class="step-index">04</span>
+          <span class="step-copy">
+            <strong>结果输出</strong>
+            <small>数据与论证图示</small>
+          </span>
+          <span class="step-state">未锁定</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="workspace">
+      <section class="stage-view is-active" data-stage-view="create" aria-labelledby="create-title">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">阶段 01 · 任务初始化</div>
+            <h1 id="create-title">创建标注任务</h1>
+            <p>配置本批裁判文书、标签指南版本与独立标注人员。</p>
+          </div>
+          <div class="page-actions">
+            <button class="button button-secondary" type="button" id="save-draft">
+              <i data-lucide="save"></i>
+              保存草稿
+            </button>
+            <button class="button button-primary" type="button" id="publish-task">
+              <i data-lucide="send"></i>
+              发布任务
+            </button>
+          </div>
+        </div>
+
+        <div class="metric-strip" aria-label="任务配置概览">
+          <div class="metric-item">
+            <span class="metric-icon tone-green"><i data-lucide="files"></i></span>
+            <span>
+              <small>已选文档</small>
+              <strong>8</strong>
+            </span>
+            <em>本批共 12 份</em>
+          </div>
+          <div class="metric-item">
+            <span class="metric-icon tone-blue"><i data-lucide="tags"></i></span>
+            <span>
+              <small>标签方案</small>
+              <strong>v1.2</strong>
+            </span>
+            <em>4 个一级标签</em>
+          </div>
+          <div class="metric-item">
+            <span class="metric-icon tone-amber"><i data-lucide="users"></i></span>
+            <span>
+              <small>标注人员</small>
+              <strong>4</strong>
+            </span>
+            <em>每人 8 份</em>
+          </div>
+          <div class="metric-item">
+            <span class="metric-icon tone-slate"><i data-lucide="shield-check"></i></span>
+            <span>
+              <small>裁定者</small>
+              <strong>2</strong>
+            </span>
+            <em>主裁定人 1 名</em>
+          </div>
+        </div>
+
+        <div class="create-grid">
+          <section class="panel document-panel">
+            <div class="panel-header">
+              <div>
+                <h2>待标注文档</h2>
+                <p>支持 PDF、Word、纯文本与手动录入。</p>
+              </div>
+              <div class="panel-actions">
+                <button class="button button-quiet" type="button" id="paste-document">
+                  <i data-lucide="clipboard-paste"></i>
+                  手动录入
+                </button>
+                <button class="button button-primary" type="button" data-open-modal="upload">
+                  <i data-lucide="upload"></i>
+                  上传文档
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-row">
+              <label class="search-field">
+                <i data-lucide="search"></i>
+                <input type="search" id="document-search" placeholder="搜索文书名称、案由或案号" />
+              </label>
+              <select id="case-type-filter" aria-label="按案例类型筛选">
+                <option value="all">全部案例类型</option>
+                <option value="指导性案例">指导性案例</option>
+                <option value="参考案例">参考案例</option>
+                <option value="普通案例">普通案例</option>
+              </select>
+              <button class="icon-button bordered" type="button" aria-label="筛选设置">
+                <i data-lucide="list-filter"></i>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table document-table">
+                <thead>
+                  <tr>
+                    <th class="checkbox-column">
+                      <input type="checkbox" id="select-all-documents" aria-label="全选文档" checked />
+                    </th>
+                    <th>文书名称</th>
+                    <th>案例类型</th>
+                    <th>裁判理由提取</th>
+                    <th>标注进度</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="document-table-body">
+                  <tr data-case-type="参考案例">
+                    <td><input class="document-checkbox" type="checkbox" checked aria-label="选择文书" /></td>
+                    <td>
+                      <div class="document-name">
+                        <span class="file-badge">PDF</span>
+                        <span>
+                          <strong>王某诉某劳务公司劳务合同纠纷案</strong>
+                          <small>（2024）沪01民终4382号 · 8页</small>
+                        </span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-blue">参考案例</span></td>
+                    <td>
+                      <span class="extract-state is-good">
+                        <i data-lucide="scan-text"></i>
+                        已提取 6,842 字
+                      </span>
+                    </td>
+                    <td>
+                      <div class="progress-cell">
+                        <span class="mini-progress"><i style="width: 75%"></i></span>
+                        <span>2 / 4</span>
+                      </div>
+                    </td>
+                    <td><button class="text-button" type="button">查看提取</button></td>
+                  </tr>
+                  <tr data-case-type="普通案例">
+                    <td><input class="document-checkbox" type="checkbox" checked aria-label="选择文书" /></td>
+                    <td>
+                      <div class="document-name">
+                        <span class="file-badge word">DOCX</span>
+                        <span>
+                          <strong>李某诉赵某追索劳动报酬案</strong>
+                          <small>（2025）苏05民终1724号 · 6页</small>
+                        </span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-slate">普通案例</span></td>
+                    <td>
+                      <span class="extract-state is-review">
+                        <i data-lucide="triangle-alert"></i>
+                        待人工校正
+                      </span>
+                    </td>
+                    <td>
+                      <div class="progress-cell">
+                        <span class="mini-progress"><i style="width: 25%"></i></span>
+                        <span>1 / 4</span>
+                      </div>
+                    </td>
+                    <td><button class="text-button" type="button">校正范围</button></td>
+                  </tr>
+                  <tr data-case-type="指导性案例">
+                    <td><input class="document-checkbox" type="checkbox" checked aria-label="选择文书" /></td>
+                    <td>
+                      <div class="document-name">
+                        <span class="file-badge text">TXT</span>
+                        <span>
+                          <strong>某建设公司诉某材料公司合同纠纷案</strong>
+                          <small>指导案例 186 号 · 10页</small>
+                        </span>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-green">指导性案例</span></td>
+                    <td>
+                      <span class="extract-state is-good">
+                        <i data-lucide="scan-text"></i>
+                        已提取 9,125 字
+                      </span>
+                    </td>
+                    <td>
+                      <div class="progress-cell">
+                        <span class="mini-progress"><i style="width: 50%"></i></span>
+                        <span>2 / 4</span>
+                      </div>
+                    </td>
+                    <td><button class="text-button" type="button">查看提取</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span>已选择 <strong id="selected-document-count">3</strong> 份文书</span>
+              <button class="text-button" type="button" id="batch-assign">
+                批量分配
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </section>
+
+          <aside class="config-column">
+            <section class="panel">
+              <div class="panel-header compact">
+                <div>
+                  <h2>标签方案</h2>
+                  <p>任务发布后锁定，导出时记录版本。</p>
+                </div>
+                <button class="icon-button bordered" type="button" data-open-modal="labels" aria-label="编辑标签方案">
+                  <i data-lucide="pencil"></i>
+                </button>
+              </div>
+              <div class="version-row">
+                <span class="version-badge">v1.2</span>
+                <span>2026-04-14 定稿</span>
+                <span class="lock-label"><i data-lucide="lock-keyhole"></i>已审阅</span>
+              </div>
+              <div class="tag-group">
+                <span class="tag tag-green">SF 个别事实判断</span>
+                <span class="tag tag-blue">GF 一般事实判断</span>
+                <span class="tag tag-amber">SM 个别规范判断</span>
+                <span class="tag tag-purple">GM 一般规范判断</span>
+              </div>
+              <div class="relation-summary">
+                <span><b>S</b> 支持</span>
+                <span><b>A</b> 反对</span>
+                <span><b>J</b> 组合</span>
+                <span><b>M</b> 匹配</span>
+                <span><b>I</b> 同一</span>
+              </div>
+              <button class="panel-link" type="button" data-open-modal="labels">
+                查看完整标签指南
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header compact">
+                <div>
+                  <h2>人员分配</h2>
+                  <p>每份文档分配 2 人独立标注。</p>
+                </div>
+                <button class="icon-button bordered" type="button" id="edit-assignees" aria-label="编辑人员分配">
+                  <i data-lucide="user-plus"></i>
+                </button>
+              </div>
+              <div class="assignee-list">
+                <div class="assignee-row">
+                  <span class="avatar small avatar-green">林</span>
+                  <span>
+                    <strong>林澄</strong>
+                    <small>标注员 · 8 份</small>
+                  </span>
+                  <span class="task-pill">3 进行中</span>
+                </div>
+                <div class="assignee-row">
+                  <span class="avatar small avatar-blue">周</span>
+                  <span>
+                    <strong>周原</strong>
+                    <small>标注员 · 8 份</small>
+                  </span>
+                  <span class="task-pill">2 进行中</span>
+                </div>
+                <div class="assignee-row">
+                  <span class="avatar small avatar-amber">陆</span>
+                  <span>
+                    <strong>陆铭</strong>
+                    <small>标注员 · 8 份</small>
+                  </span>
+                  <span class="task-pill muted">未开始</span>
+                </div>
+                <div class="assignee-row">
+                  <span class="avatar small avatar-slate">许</span>
+                  <span>
+                    <strong>许言</strong>
+                    <small>标注员 · 8 份</small>
+                  </span>
+                  <span class="task-pill muted">未开始</span>
+                </div>
+              </div>
+              <div class="adjudicator-row">
+                <span class="adjudicator-icon"><i data-lucide="gavel"></i></span>
+                <span>
+                  <small>主裁定者</small>
+                  <strong>沈观澜</strong>
+                </span>
+                <button class="text-button" type="button" id="change-adjudicator">更换</button>
+              </div>
+            </section>
+
+            <section class="readiness-panel">
+              <div class="readiness-head">
+                <span>
+                  <small>发布条件</small>
+                  <strong>4 / 5 已完成</strong>
+                </span>
+                <span class="readiness-value">80%</span>
+              </div>
+              <div class="readiness-track"><i style="width: 80%"></i></div>
+              <ul class="check-list">
+                <li class="is-done"><i data-lucide="circle-check"></i>文档与案由</li>
+                <li class="is-done"><i data-lucide="circle-check"></i>标签指南版本</li>
+                <li class="is-done"><i data-lucide="circle-check"></i>标注人员</li>
+                <li class="is-done"><i data-lucide="circle-check"></i>冲突裁定者</li>
+                <li><i data-lucide="circle"></i>确认 1 份提取范围</li>
+              </ul>
+              <button class="button button-secondary full-width" type="button" id="review-extraction">
+                处理待校正文档
+              </button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="stage-view" data-stage-view="annotate" aria-labelledby="annotate-title">
+        <div class="annotation-toolbar">
+          <div class="annotation-document">
+            <button class="icon-button bordered" type="button" aria-label="返回上一份文书">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <div>
+              <div class="annotation-title-line">
+                <h1 id="annotate-title">王某诉某劳务公司劳务合同纠纷案</h1>
+                <span class="tag tag-green">标注中</span>
+              </div>
+              <p>（2024）沪01民终4382号 · 裁判理由 6,842 字 · 第 1 份 / 8 份</p>
+            </div>
+            <button class="icon-button bordered" type="button" aria-label="进入下一份文书">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+          <div class="annotation-actions">
+            <div class="save-state">
+              <span class="status-dot"></span>
+              已保存 14:32
+            </div>
+            <button class="icon-button bordered" type="button" id="undo-annotation" aria-label="撤销">
+              <i data-lucide="undo-2"></i>
+            </button>
+            <button class="icon-button bordered" type="button" id="redo-annotation" aria-label="重做">
+              <i data-lucide="redo-2"></i>
+            </button>
+            <button class="button button-secondary" type="button" id="preview-annotation">
+              <i data-lucide="eye"></i>
+              预览
+            </button>
+            <button class="button button-primary" type="button" id="submit-annotation">
+              <i data-lucide="check"></i>
+              提交标注
+            </button>
+          </div>
+        </div>
+
+        <div class="annotation-grid">
+          <section class="pane document-pane">
+            <div class="pane-tabs">
+              <button class="pane-tab is-active" type="button" data-document-tab="source">
+                原文
+              </button>
+              <button class="pane-tab" type="button" data-document-tab="claims">
+                命题列表
+                <span>6</span>
+              </button>
+            </div>
+
+            <div class="document-scroll" data-document-view="source">
+              <div class="document-context">
+                <span>裁判理由</span>
+                <span>字符索引 2,145 - 6,318</span>
+              </div>
+              <article class="judgment-text">
+                <p>
+                  本院认为，<mark class="claim-highlight highlight-green is-selected" data-claim="1"><sup>1</sup>原告已依约向被告提供劳务</mark>。
+                  <mark class="claim-highlight highlight-green" data-claim="2"><sup>2</sup>被告尚欠原告劳务报酬11000元</mark>，
+                  双方对欠付金额没有异议。
+                </p>
+                <p>
+                  <mark class="claim-highlight highlight-purple" data-claim="3"><sup>3</sup>依法成立的合同，对当事人具有法律约束力</mark>。
+                  当事人应当按照约定全面履行自己的义务。
+                  <mark class="claim-highlight highlight-purple" data-claim="4"><sup>4</sup>当事人一方未支付报酬的，对方可以请求其支付</mark>。
+                </p>
+                <p>
+                  本案中，原告完成约定工作后，被告出具结算单确认欠付数额。结合双方实际履行情况，
+                  <mark class="claim-highlight highlight-green" data-claim="6"><sup>6</sup>双方之间已形成事实上的劳务合同关系</mark>。
+                  被告未按结算单约定支付报酬，已经构成违约。
+                </p>
+                <p>
+                  据此，<mark class="claim-highlight highlight-amber" data-claim="5"><sup>5</sup>被告应向原告支付该11000元</mark>。
+                  原告的该项诉讼请求具有事实和法律依据，本院予以支持。
+                </p>
+              </article>
+              <div class="text-footnote">
+                <i data-lucide="mouse-pointer-2"></i>
+                当前选中：命题 1 · 字符索引 2,176 - 2,191
+              </div>
+            </div>
+
+            <div class="document-scroll is-hidden" data-document-view="claims">
+              <div class="claims-toolbar">
+                <span>按原文顺序自动编号</span>
+                <button class="text-button" type="button" id="renumber-claims">
+                  <i data-lucide="list-restart"></i>
+                  重新编号
+                </button>
+              </div>
+              <div class="claim-list">
+                <button class="claim-list-item" type="button" data-claim-select="1">
+                  <span class="claim-number is-green">1</span>
+                  <span>
+                    <strong>原告已依约向被告提供劳务。</strong>
+                    <small>SF · 个别事实判断</small>
+                  </span>
+                  <i data-lucide="chevron-right"></i>
+                </button>
+                <button class="claim-list-item" type="button" data-claim-select="2">
+                  <span class="claim-number is-green">2</span>
+                  <span>
+                    <strong>被告尚欠原告劳务报酬11000元。</strong>
+                    <small>SF · 个别事实判断</small>
+                  </span>
+                  <i data-lucide="chevron-right"></i>
+                </button>
+                <button class="claim-list-item" type="button" data-claim-select="3">
+                  <span class="claim-number is-purple">3</span>
+                  <span>
+                    <strong>依法成立的合同，对当事人具有法律约束力。</strong>
+                    <small>GM-L · 法律条文</small>
+                  </span>
+                  <i data-lucide="chevron-right"></i>
+                </button>
+                <button class="claim-list-item" type="button" data-claim-select="4">
+                  <span class="claim-number is-purple">4</span>
+                  <span>
+                    <strong>当事人一方未支付报酬的，对方可以请求其支付。</strong>
+                    <small>GM-L · 法律条文</small>
+                  </span>
+                  <i data-lucide="chevron-right"></i>
+                </button>
+                <button class="claim-list-item" type="button" data-claim-select="5">
+                  <span class="claim-number is-amber">5</span>
+                  <span>
+                    <strong>被告应向原告支付该11000元。</strong>
+                    <small>SM · 个别规范判断</small>
+                  </span>
+                  <i data-lucide="chevron-right"></i>
+                </button>
+                <button class="claim-list-item" type="button" data-claim-select="6">
+                  <span class="claim-number is-green">6</span>
+                  <span>
+                    <strong>双方之间已形成事实上的劳务合同关系。</strong>
+                    <small>SF · 个别事实判断</small>
+                  </span>
+                  <i data-lucide="chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="pane annotation-pane">
+            <div class="pane-title">
+              <span class="claim-number is-green" id="selected-claim-number">1</span>
+              <div>
+                <small>当前命题</small>
+                <strong id="selected-claim-summary">原告已依约向被告提供劳务。</strong>
+              </div>
+            </div>
+
+            <div class="property-section">
+              <div class="section-label">
+                <span>一级标签</span>
+                <button class="icon-help" type="button" data-open-modal="labels" aria-label="查看标签定义">
+                  <i data-lucide="circle-help"></i>
+                </button>
+              </div>
+              <div class="tag-options" id="primary-tag-options">
+                <button class="tag-option is-selected" type="button" data-tag="SF">
+                  <span class="tag-code code-green">SF</span>
+                  <span>
+                    <strong>个别事实判断</strong>
+                    <small>案件中的具体事实</small>
+                  </span>
+                  <i data-lucide="check"></i>
+                </button>
+                <button class="tag-option" type="button" data-tag="GF">
+                  <span class="tag-code code-blue">GF</span>
+                  <span>
+                    <strong>一般事实判断</strong>
+                    <small>经验、常识与规律</small>
+                  </span>
+                  <i data-lucide="check"></i>
+                </button>
+                <button class="tag-option" type="button" data-tag="SM">
+                  <span class="tag-code code-amber">SM</span>
+                  <span>
+                    <strong>个别规范判断</strong>
+                    <small>法院对本案的评价</small>
+                  </span>
+                  <i data-lucide="check"></i>
+                </button>
+                <button class="tag-option" type="button" data-tag="GM">
+                  <span class="tag-code code-purple">GM</span>
+                  <span>
+                    <strong>一般规范判断</strong>
+                    <small>规范基础与解释</small>
+                  </span>
+                  <i data-lucide="check"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="property-section secondary-tag-section is-hidden" id="secondary-tag-section">
+              <div class="section-label">
+                <span>二级标签</span>
+                <span class="section-hint">一般规范判断</span>
+              </div>
+              <div class="compact-select" id="secondary-tags">
+                <label>
+                  <input type="radio" name="secondary-tag" value="GM-L" />
+                  <span>法律条文</span>
+                </label>
+                <label>
+                  <input type="radio" name="secondary-tag" value="GM-I" />
+                  <span>法律解释</span>
+                </label>
+                <label>
+                  <input type="radio" name="secondary-tag" value="GM-C" />
+                  <span>合同及合同解释</span>
+                </label>
+                <label>
+                  <input type="radio" name="secondary-tag" value="GM-U" />
+                  <span>习惯与行业惯例</span>
+                </label>
+                <label>
+                  <input type="radio" name="secondary-tag" value="GM-M" />
+                  <span>道德与价值观念</span>
+                </label>
+                <label>
+                  <input type="radio" name="secondary-tag" value="GM-O" />
+                  <span>其他规范判断</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="property-section">
+              <div class="section-label">
+                <span>字符索引</span>
+                <span class="section-hint">自动定位</span>
+              </div>
+              <div class="range-row">
+                <label>
+                  <small>起点</small>
+                  <input type="number" value="2176" />
+                </label>
+                <span>至</span>
+                <label>
+                  <small>终点</small>
+                  <input type="number" value="2191" />
+                </label>
+              </div>
+            </div>
+
+            <div class="property-section relation-section">
+              <div class="section-label">
+                <span>建立关系</span>
+                <span class="section-hint">从图中拖动连接</span>
+              </div>
+              <div class="relation-builder">
+                <div class="selected-relations" id="relation-sources">
+                  <button type="button" data-remove-source="1">命题 1 ×</button>
+                </div>
+                <div class="relation-type-row" id="relation-type-row">
+                  <button class="is-selected" type="button" data-relation="S">S 支持</button>
+                  <button type="button" data-relation="A">A 反对</button>
+                  <button type="button" data-relation="J">J 组合</button>
+                  <button type="button" data-relation="M">M 匹配</button>
+                  <button type="button" data-relation="I">I 同一</button>
+                </div>
+                <label class="target-select">
+                  <span>连接到</span>
+                  <select id="relation-target">
+                    <option value="2">命题 2 · 被告尚欠劳务报酬</option>
+                    <option value="3">命题 3 · 合同具有法律约束力</option>
+                    <option value="4">命题 4 · 未支付可请求支付</option>
+                    <option value="5">命题 5 · 被告应支付11000元</option>
+                    <option value="6">命题 6 · 存在劳务合同关系</option>
+                  </select>
+                </label>
+                <button class="button button-primary full-width" type="button" id="add-relation">
+                  <i data-lucide="git-branch-plus"></i>
+                  添加关系
+                </button>
+              </div>
+            </div>
+
+            <div class="property-section relation-list-section">
+              <div class="section-label">
+                <span>已建立关系</span>
+                <span class="section-hint" id="relation-count">4 条</span>
+              </div>
+              <div class="relation-list" id="relation-list">
+                <button type="button" data-relation-id="S-1-5">
+                  <span class="tag tag-green">S</span>
+                  <span>命题 1 支持 命题 5</span>
+                  <i data-lucide="x"></i>
+                </button>
+                <button type="button" data-relation-id="S-2-5">
+                  <span class="tag tag-green">S</span>
+                  <span>命题 2 支持 命题 5</span>
+                  <i data-lucide="x"></i>
+                </button>
+                <button type="button" data-relation-id="J-1-2-6">
+                  <span class="tag tag-blue">J</span>
+                  <span>命题 1、2 组合为 命题 6</span>
+                  <i data-lucide="x"></i>
+                </button>
+                <button type="button" data-relation-id="M-3-6">
+                  <span class="tag tag-amber">M</span>
+                  <span>命题 3 匹配 命题 6</span>
+                  <i data-lucide="x"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="pane graph-pane">
+            <div class="graph-header">
+              <div>
+                <h2>论证图示</h2>
+                <span class="live-label"><i data-lucide="radio"></i>实时同步</span>
+              </div>
+              <div class="graph-actions">
+                <button class="icon-button" type="button" id="graph-fit" aria-label="适应画布">
+                  <i data-lucide="scan"></i>
+                </button>
+                <button class="icon-button" type="button" id="graph-zoom-out" aria-label="缩小">
+                  <i data-lucide="zoom-out"></i>
+                </button>
+                <span class="zoom-label" id="zoom-label">100%</span>
+                <button class="icon-button" type="button" id="graph-zoom-in" aria-label="放大">
+                  <i data-lucide="zoom-in"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="graph-tabs">
+              <button class="is-active" type="button">论证结构 A</button>
+              <button type="button">论证结构 B</button>
+              <button class="add-graph" type="button" aria-label="新建论证结构">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+
+            <div class="graph-canvas" id="graph-canvas">
+              <svg class="graph-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 z" fill="#14806f"></path>
+                  </marker>
+                  <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 z" fill="#2563a7"></path>
+                  </marker>
+                  <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 z" fill="#b05f08"></path>
+                  </marker>
+                </defs>
+                <line data-edge="1-5" data-kind="support" x1="28" y1="18" x2="58" y2="78" />
+                <line data-edge="2-5" data-kind="support" x1="69" y1="28" x2="62" y2="74" />
+                <line data-edge="1-6" data-kind="join" x1="28" y1="18" x2="42" y2="55" />
+                <line data-edge="2-6" data-kind="join" x1="69" y1="28" x2="58" y2="55" />
+                <line data-edge="3-6" data-kind="match" x1="25" y1="52" x2="41" y2="58" />
+                <line data-edge="4-5" data-kind="support" x1="72" y1="54" x2="65" y2="75" />
+              </svg>
+
+              <button class="graph-node node-green" type="button" data-node="1" data-label="SF" style="left: 16%; top: 10%">
+                <span class="node-number">1</span>
+                <span>已提供劳务</span>
+                <small>SF</small>
+              </button>
+              <button class="graph-node node-green" type="button" data-node="2" data-label="SF" style="left: 62%; top: 20%">
+                <span class="node-number">2</span>
+                <span>欠付11000元</span>
+                <small>SF</small>
+              </button>
+              <button class="graph-node node-purple" type="button" data-node="3" data-label="GM-L" style="left: 11%; top: 45%">
+                <span class="node-number">3</span>
+                <span>合同约束力</span>
+                <small>GM-L</small>
+              </button>
+              <button class="graph-node node-purple" type="button" data-node="4" data-label="GM-L" style="left: 61%; top: 47%">
+                <span class="node-number">4</span>
+                <span>可请求支付</span>
+                <small>GM-L</small>
+              </button>
+              <button class="graph-node node-green node-wide" type="button" data-node="6" data-label="SF" style="left: 33%; top: 55%">
+                <span class="node-number">6</span>
+                <span>事实劳务合同关系</span>
+                <small>SF</small>
+              </button>
+              <button class="graph-node node-amber node-wide is-selected" type="button" data-node="5" data-label="SM" style="left: 32%; top: 78%">
+                <span class="node-number">5</span>
+                <span>应支付11000元</span>
+                <small>SM</small>
+              </button>
+
+              <span class="relation-junction junction-blue" style="left: 47%; top: 42%" aria-label="组合关系">+</span>
+              <span class="relation-junction junction-amber" style="left: 47%; top: 62%" aria-label="匹配关系">+</span>
+            </div>
+
+            <div class="graph-legend">
+              <span><i class="legend-shape node-dot"></i>命题</span>
+              <span><i class="legend-shape relation-dot"></i>关系节点</span>
+              <span><i class="legend-line solid"></i>支持</span>
+              <span><i class="legend-line dashed"></i>组合 / 匹配</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="stage-view" data-stage-view="resolve" aria-labelledby="resolve-title">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">阶段 03 · 人工裁定</div>
+            <h1 id="resolve-title">多版本冲突裁定</h1>
+            <p>系统仅标记待核条目；裁定者逐条查看原始标注，选择认可结果或重新编辑。</p>
+          </div>
+          <div class="page-actions">
+            <button class="button button-secondary" type="button" id="accept-consistent">
+              <i data-lucide="check-check"></i>
+              接受全部一致项
+            </button>
+            <button class="button button-primary" type="button" id="submit-resolution">
+              <i data-lucide="flag"></i>
+              提交裁定
+            </button>
+          </div>
+        </div>
+
+        <div class="resolution-stats">
+          <div>
+            <span>待核条目</span>
+            <strong id="conflict-remaining">3</strong>
+          </div>
+          <div>
+            <span>标注版本</span>
+            <strong>3</strong>
+          </div>
+          <div>
+            <span>完全一致</span>
+            <strong class="text-green">8</strong>
+          </div>
+          <div>
+            <span>标签分歧</span>
+            <strong class="text-amber">2</strong>
+          </div>
+          <div>
+            <span>关系缺失</span>
+            <strong class="text-red">1</strong>
+          </div>
+        </div>
+
+        <div class="resolution-layout">
+          <aside class="panel conflict-panel">
+            <div class="panel-header compact">
+              <div>
+                <h2>待核条目</h2>
+                <p>按原文顺序排列</p>
+              </div>
+              <button class="icon-button bordered" type="button" aria-label="筛选冲突">
+                <i data-lucide="list-filter"></i>
+              </button>
+            </div>
+            <div class="conflict-tabs">
+              <button class="is-active" type="button" data-conflict-filter="all">全部</button>
+              <button type="button" data-conflict-filter="tag">标签</button>
+              <button type="button" data-conflict-filter="relation">关系</button>
+            </div>
+            <div class="conflict-list" id="conflict-list">
+              <button class="conflict-list-item is-active" type="button" data-conflict="1" data-conflict-kind="tag">
+                <span class="conflict-index">01</span>
+                <span>
+                  <strong>命题 6 · 标签选择不同</strong>
+                  <small>SF / SM / SF</small>
+                </span>
+                <span class="status-pill warning">待裁定</span>
+              </button>
+              <button class="conflict-list-item" type="button" data-conflict="2" data-conflict-kind="tag">
+                <span class="conflict-index">02</span>
+                <span>
+                  <strong>命题 4 · 二级标签不同</strong>
+                  <small>GM-L / GM-I / GM-L</small>
+                </span>
+                <span class="status-pill warning">待裁定</span>
+              </button>
+              <button class="conflict-list-item" type="button" data-conflict="3" data-conflict-kind="relation">
+                <span class="conflict-index">03</span>
+                <span>
+                  <strong>命题 3、6 · 关系缺失</strong>
+                  <small>M 关系仅在 2 个版本出现</small>
+                </span>
+                <span class="status-pill warning">待裁定</span>
+              </button>
+            </div>
+
+            <div class="consistent-block">
+              <div class="section-label">
+                <span>已自动通过</span>
+                <span class="section-hint">8 项</span>
+              </div>
+              <p><i data-lucide="badge-check"></i>命题 1、2、3、5 的标签与关系完全一致</p>
+            </div>
+          </aside>
+
+          <section class="panel resolution-main">
+            <div class="resolution-main-header">
+              <div>
+                <span class="conflict-index">01</span>
+                <div>
+                  <h2>命题 6 · 标签选择不同</h2>
+                  <p>“双方之间已形成事实上的劳务合同关系。”</p>
+                </div>
+              </div>
+              <span class="status-pill warning">待裁定</span>
+            </div>
+
+            <div class="source-context">
+              <span class="source-label">原文位置</span>
+              <p>本案中，原告完成约定工作后，被告出具结算单确认欠付数额。结合双方实际履行情况，<mark>双方之间已形成事实上的劳务合同关系</mark>。</p>
+              <span class="range-label">索引 5,906 - 5,923</span>
+            </div>
+
+            <div class="version-heading">
+              <span>标注版本对比</span>
+              <button class="text-button" type="button" id="expand-all-versions">
+                <i data-lucide="maximize-2"></i>
+                展开全部
+              </button>
+            </div>
+
+            <div class="version-grid">
+              <article class="version-column is-selectable is-selected" data-version-choice="A">
+                <div class="version-person">
+                  <span class="avatar small avatar-green">林</span>
+                  <span>
+                    <strong>林澄</strong>
+                    <small>版本 v3 · 14:28 提交</small>
+                  </span>
+                  <i class="choice-check" data-lucide="circle-check-big"></i>
+                </div>
+                <div class="annotation-value">
+                  <span class="tag-code code-green">SF</span>
+                  <span>
+                    <small>一级标签</small>
+                    <strong>个别事实判断</strong>
+                  </span>
+                </div>
+                <p>“形成合同关系”是对本案履行情况的个别事实认定。</p>
+                <button class="choice-button" type="button" data-choose-version="A">
+                  <i data-lucide="check"></i>
+                  采用此版本
+                </button>
+              </article>
+
+              <article class="version-column is-selectable" data-version-choice="B">
+                <div class="version-person">
+                  <span class="avatar small avatar-blue">周</span>
+                  <span>
+                    <strong>周原</strong>
+                    <small>版本 v2 · 13:52 提交</small>
+                  </span>
+                  <i class="choice-check" data-lucide="circle-check-big"></i>
+                </div>
+                <div class="annotation-value">
+                  <span class="tag-code code-amber">SM</span>
+                  <span>
+                    <small>一级标签</small>
+                    <strong>个别规范判断</strong>
+                  </span>
+                </div>
+                <p>形成合同关系属于对该事实作出的法律评价，因此选择 SM。</p>
+                <button class="choice-button" type="button" data-choose-version="B">
+                  <i data-lucide="check"></i>
+                  采用此版本
+                </button>
+              </article>
+
+              <article class="version-column is-selectable" data-version-choice="C">
+                <div class="version-person">
+                  <span class="avatar small avatar-amber">陆</span>
+                  <span>
+                    <strong>陆铭</strong>
+                    <small>版本 v1 · 11:46 提交</small>
+                  </span>
+                  <i class="choice-check" data-lucide="circle-check-big"></i>
+                </div>
+                <div class="annotation-value">
+                  <span class="tag-code code-green">SF</span>
+                  <span>
+                    <small>一级标签</small>
+                    <strong>个别事实判断</strong>
+                  </span>
+                </div>
+                <p>裁判文本描述的是双方实际履行状态，未加入新的规范判断。</p>
+                <button class="choice-button" type="button" data-choose-version="C">
+                  <i data-lucide="check"></i>
+                  采用此版本
+                </button>
+              </article>
+            </div>
+
+            <div class="adjudication-editor">
+              <div class="adjudication-copy">
+                <span class="section-label">裁定结果</span>
+                <p>已采用：林澄（版本 v3）的标注结果</p>
+              </div>
+              <div class="adjudication-fields">
+                <label>
+                  <span>一级标签</span>
+                  <select id="adjudicated-tag">
+                    <option value="SF">SF · 个别事实判断</option>
+                    <option value="GF">GF · 一般事实判断</option>
+                    <option value="SM">SM · 个别规范判断</option>
+                    <option value="GM">GM · 一般规范判断</option>
+                  </select>
+                </label>
+                <label>
+                  <span>裁定意见</span>
+                  <input type="text" id="adjudication-note" value="该句对合同关系作事实认定，采用多数版本。" />
+                </label>
+              </div>
+            </div>
+
+            <div class="resolution-footer">
+              <span><i data-lucide="history"></i>裁定操作将记录时间和意见</span>
+              <div>
+                <button class="button button-secondary" type="button" id="save-resolution">保存裁定</button>
+                <button class="button button-primary" type="button" id="next-conflict">
+                  保存并进入下一条
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="stage-view" data-stage-view="export" aria-labelledby="export-title">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">阶段 04 · 最终数据</div>
+            <h1 id="export-title">结果输出</h1>
+            <p>生成数据文件和论证图示。导出后结果只读，可重新创建任务进行修订。</p>
+          </div>
+          <div class="page-actions">
+            <button class="button button-secondary" type="button" id="view-json">
+              <i data-lucide="braces"></i>
+              查看 JSON
+            </button>
+            <button class="button button-primary" type="button" id="create-export">
+              <i data-lucide="package-plus"></i>
+              生成导出包
+            </button>
+          </div>
+        </div>
+
+        <div class="lock-strip">
+          <span class="lock-icon"><i data-lucide="lock-keyhole"></i></span>
+          <span>
+            <strong>最终版本已锁定</strong>
+            <small>本批 8 份文书已通过裁定，任何修改需创建新任务。</small>
+          </span>
+          <span class="lock-meta">锁定于 2026-09-27 14:50</span>
+        </div>
+
+        <div class="export-grid">
+          <section class="panel export-builder">
+            <div class="panel-header">
+              <div>
+                <h2>导出配置</h2>
+                <p>选择导出文件类型与附带内容。</p>
+              </div>
+              <span class="version-badge">指南 v1.2</span>
+            </div>
+
+            <fieldset class="export-options">
+              <legend>数据文件</legend>
+              <label class="export-option is-selected">
+                <input type="checkbox" checked data-export-format="xlsx" />
+                <span class="file-type excel">XLSX</span>
+                <span>
+                  <strong>标注数据表</strong>
+                  <small>命题列表、标签、关系矩阵</small>
+                </span>
+                <span class="option-size">约 1.8 MB</span>
+              </label>
+              <label class="export-option is-selected">
+                <input type="checkbox" checked data-export-format="json" />
+                <span class="file-type json">JSON</span>
+                <span>
+                  <strong>模型训练数据</strong>
+                  <small>字符索引、标签层级、关系定义</small>
+                </span>
+                <span class="option-size">约 1.2 MB</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="export-options">
+              <legend>论证图示</legend>
+              <label class="export-option is-selected">
+                <input type="checkbox" checked data-export-format="png" />
+                <span class="file-type image">PNG</span>
+                <span>
+                  <strong>高清论证图</strong>
+                  <small>每份文书按独立论证结构输出</small>
+                </span>
+                <span class="option-size">24 张</span>
+              </label>
+              <label class="export-option">
+                <input type="checkbox" data-export-format="svg" />
+                <span class="file-type vector">SVG</span>
+                <span>
+                  <strong>可编辑矢量图</strong>
+                  <small>保留节点和连线结构</small>
+                </span>
+                <span class="option-size">24 张</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="export-options">
+              <legend>附带材料</legend>
+              <label class="export-option is-selected">
+                <input type="checkbox" checked data-export-format="guide" />
+                <span class="file-type guide">PDF</span>
+                <span>
+                  <strong>标签指南 v1.2</strong>
+                  <small>记录本次标注采用的完整规则</small>
+                </span>
+                <span class="option-size">680 KB</span>
+              </label>
+              <label class="export-option">
+                <input type="checkbox" data-export-format="csv" />
+                <span class="file-type csv">CSV</span>
+                <span>
+                  <strong>关系补充表</strong>
+                  <small>便于统计学软件读取</small>
+                </span>
+                <span class="option-size">约 260 KB</span>
+              </label>
+            </fieldset>
+
+            <label class="filename-field">
+              <span>导出文件命名</span>
+              <div>
+                <input type="text" id="export-filename" value="劳务合同纠纷论证标注_2026-A_v1.2" />
+                <select aria-label="压缩包格式">
+                  <option>ZIP</option>
+                  <option>TAR.GZ</option>
+                </select>
+              </div>
+            </label>
+
+            <div class="export-progress is-hidden" id="export-progress">
+              <div>
+                <span id="export-progress-label">正在整理标注数据...</span>
+                <strong id="export-progress-value">0%</strong>
+              </div>
+              <div class="progress-track"><i id="export-progress-bar"></i></div>
+            </div>
+          </section>
+
+          <aside class="export-summary">
+            <section class="panel">
+              <div class="panel-header compact">
+                <div>
+                  <h2>数据概览</h2>
+                  <p>当前最终版本</p>
+                </div>
+                <span class="status-pill success">已通过</span>
+              </div>
+              <div class="summary-grid">
+                <div>
+                  <span>裁判文书</span>
+                  <strong>8</strong>
+                </div>
+                <div>
+                  <span>命题总数</span>
+                  <strong>126</strong>
+                </div>
+                <div>
+                  <span>关系总数</span>
+                  <strong>93</strong>
+                </div>
+                <div>
+                  <span>论证结构</span>
+                  <strong>24</strong>
+                </div>
+              </div>
+              <div class="quality-list">
+                <span><i data-lucide="check"></i>字符索引完整</span>
+                <span><i data-lucide="check"></i>无未裁定条目</span>
+                <span><i data-lucide="check"></i>标签版本已绑定</span>
+              </div>
+            </section>
+
+            <section class="panel mini-graph-panel">
+              <div class="panel-header compact">
+                <div>
+                  <h2>最终图示抽样</h2>
+                  <p>文书 01 · 论证结构 A</p>
+                </div>
+                <button class="icon-button bordered" type="button" aria-label="放大预览">
+                  <i data-lucide="maximize-2"></i>
+                </button>
+              </div>
+              <div class="mini-graph">
+                <svg viewBox="0 0 280 190" aria-hidden="true">
+                  <defs>
+                    <marker id="mini-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                      <path d="M0,0 L7,3.5 L0,7 z" fill="#65736e"></path>
+                    </marker>
+                  </defs>
+                  <path d="M56 48 C94 48, 96 112, 135 124" marker-end="url(#mini-arrow)"></path>
+                  <path d="M205 48 C180 62, 166 90, 148 112" marker-end="url(#mini-arrow)"></path>
+                  <path d="M52 116 C82 112, 102 116, 123 120" marker-end="url(#mini-arrow)"></path>
+                  <path d="M139 148 L139 158" marker-end="url(#mini-arrow)"></path>
+                </svg>
+                <span class="mini-node green" style="left: 7%; top: 12%">1</span>
+                <span class="mini-node green" style="left: 64%; top: 12%">2</span>
+                <span class="mini-node purple" style="left: 7%; top: 49%">3</span>
+                <span class="mini-node green" style="left: 43%; top: 53%">6</span>
+                <span class="mini-node amber" style="left: 43%; top: 78%">5</span>
+              </div>
+            </section>
+
+            <section class="panel history-panel">
+              <div class="panel-header compact">
+                <div>
+                  <h2>最近导出</h2>
+                  <p>记录下载用户与指南版本</p>
+                </div>
+              </div>
+              <div id="export-history">
+                <div class="history-row">
+                  <span class="history-icon"><i data-lucide="file-archive"></i></span>
+                  <span>
+                    <strong>劳务合同纠纷标注_v1.1.zip</strong>
+                    <small>沈观澜 · 2026-09-26 18:20</small>
+                  </span>
+                  <button class="icon-button" type="button" aria-label="下载历史文件">
+                    <i data-lucide="download"></i>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop is-hidden" id="modal-backdrop">
+      <section class="modal" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">文档导入</span>
+            <h2 id="upload-modal-title">上传裁判文书</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="关闭">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <button class="upload-dropzone" type="button" id="simulate-file-pick">
+            <span class="upload-icon"><i data-lucide="cloud-upload"></i></span>
+            <strong>选择 PDF、DOCX 或 TXT 文件</strong>
+            <small>单个文件不超过 50 MB，可批量选择</small>
+          </button>
+          <div class="form-grid">
+            <label>
+              <span>案例类型</span>
+              <select>
+                <option>普通案例</option>
+                <option>参考案例</option>
+                <option>指导性案例</option>
+              </select>
+            </label>
+            <label>
+              <span>裁判理由识别</span>
+              <select>
+                <option>智能识别并人工校正</option>
+                <option>手动指定范围</option>
+              </select>
+            </label>
+          </div>
+          <label class="field-line">
+            <span>文档命名</span>
+            <input type="text" placeholder="默认使用原文件名" />
+          </label>
+          <p class="form-note"><i data-lucide="info"></i>普通案例可能无法自动定位裁判理由，发布前会进入待校正列表。</p>
+        </div>
+        <div class="modal-footer">
+          <button class="button button-secondary" type="button" data-close-modal>取消</button>
+          <button class="button button-primary" type="button" id="confirm-upload">
+            <i data-lucide="upload"></i>
+            上传 1 份文档
+          </button>
+        </div>
+      </section>
+
+      <section class="modal modal-wide" id="labels-modal" role="dialog" aria-modal="true" aria-labelledby="labels-modal-title">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">标签指南 v1.2</span>
+            <h2 id="labels-modal-title">标签体系与关系类型</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="关闭">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="label-definition-grid">
+            <article>
+              <span class="tag-code code-green">SF</span>
+              <div>
+                <strong>个别事实判断</strong>
+                <p>关于案件中个别对象的事实判断，是规范适用的前提条件。</p>
+              </div>
+            </article>
+            <article>
+              <span class="tag-code code-blue">GF</span>
+              <div>
+                <strong>一般事实判断</strong>
+                <p>为规范适用提供经验或背景支撑的判断。</p>
+              </div>
+            </article>
+            <article>
+              <span class="tag-code code-amber">SM</span>
+              <div>
+                <strong>个别规范判断</strong>
+                <p>体现法院对本案的规范性评价，通常作为结论出现。</p>
+              </div>
+            </article>
+            <article>
+              <span class="tag-code code-purple">GM</span>
+              <div>
+                <strong>一般规范判断</strong>
+                <p>构成法律论证的规范基础，连接个案事实与裁判结论。</p>
+              </div>
+            </article>
+          </div>
+          <div class="relation-definitions">
+            <div class="section-label">
+              <span>关系类型</span>
+              <span class="section-hint">5 类</span>
+            </div>
+            <div class="relation-definition-row">
+              <span class="relation-code">S</span>
+              <strong>支持关系</strong>
+              <span>S(pi, pj)</span>
+              <p>pi 为 pj 的成立提供理由</p>
+            </div>
+            <div class="relation-definition-row">
+              <span class="relation-code">A</span>
+              <strong>反对关系</strong>
+              <span>A(po, pc)</span>
+              <p>po 为 pc 的不成立提供理由</p>
+            </div>
+            <div class="relation-definition-row">
+              <span class="relation-code">J</span>
+              <strong>组合关系</strong>
+              <span>J(p1, ..., pn)</span>
+              <p>多个命题缺一不可的合取结构</p>
+            </div>
+            <div class="relation-definition-row">
+              <span class="relation-code">M</span>
+              <strong>匹配关系</strong>
+              <span>M(ps, pg)</span>
+              <p>个别判断与一般判断的对应</p>
+            </div>
+            <div class="relation-definition-row">
+              <span class="relation-code">I</span>
+              <strong>同一关系</strong>
+              <span>I(p1, ..., pn)</span>
+              <p>多个命题表达同一判断内容</p>
+            </div>
+          </div>
+          <div class="modal-notice">
+            <i data-lucide="lock-keyhole"></i>
+            <span>当前任务已经发布。标签体系将在任务结束前保持锁定，下次创建任务时可启用新版本。</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="button button-primary" type="button" data-close-modal>关闭</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <script src="./vendor/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
